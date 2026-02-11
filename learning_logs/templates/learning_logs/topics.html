@@ -1,0 +1,38 @@
+{% extends "learning_logs/base.html" %}
+
+{% block page_header %}
+<h1 class="mb-4">Topics</h1>
+{% endblock page_header %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        {% if topics %}
+            <ul class="list-group list-group-flush">
+                {% for topic in topics %}
+                    <li class="list-group-item">
+                        <h5 class="mb-0">
+                            <a href="{% url 'learning_logs:topic' topic.id %}">
+                                {{ topic }}
+                            </a>
+                        </h5>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-muted mb-0">
+                No topics have been added yet.
+            </p>
+        {% endif %}
+
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="{% url 'learning_logs:new_topic' %}"
+       class="btn btn-primary">
+        Add a new topic
+    </a>
+</div>
+{% endblock content %}

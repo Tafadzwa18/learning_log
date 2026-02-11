@@ -1,0 +1,1 @@
+web: gunicore learning_log.wsgi --log-file-
